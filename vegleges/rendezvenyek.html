@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <title>Békéscsaba - Rendezvények</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/x-icon" href="uj_kepek/favicon_csaba.png">
+  <style>
+    :root {
+      --primary-color: rgb(33, 33, 33);
+      --secondary-color: #e74c3c;
+      --accent-color: #f39c12;
+      --light-color: #ecf0f1;
+      --dark-color: rgb(33, 33, 33);
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+    
+    .hero-section {
+      background: url(uj_kepek/headerbg2.png);
+      background-size: 100%;
+      background-repeat: no-repeat;
+      height: 40vh;
+      display: flex;
+      align-items: center;
+      color: white;
+      text-align: center;
+    }
+    
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .navbar {
+      background-color: var(--primary-color) !important;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .nav-link {
+      color: white !important;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+    
+    .nav-link:hover {
+      color: var(--accent-color) !important;
+    }
+    
+    .section-title {
+      position: relative;
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+      color: var(--primary-color);
+    }
+    
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: var(--secondary-color);
+    }
+    
+    .event-container {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-bottom: 40px;
+      transition: transform 0.3s;
+    }
+    
+    .event-container:hover {
+      transform: translateY(-10px);
+    }
+    
+    .event-header {
+      background: linear-gradient(45deg, blue, red);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .event-date {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    
+    .event-name {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+    
+    .event-location {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+    
+    .event-content {
+      padding: 30px;
+    }
+    
+    .video-container {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-bottom: 56.25%;
+      margin-bottom: 25px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    .btn-primary {
+      background-color: var(--secondary-color);
+      border-color: var(--secondary-color);
+    }
+    
+    .btn-primary:hover {
+      background-color: #c0392b;
+      border-color: #c0392b;
+    }
+    
+    .footer {
+      background-color: var(--dark-color);
+      color: white;
+      padding: 40px 0;
+      margin-top: 50px;
+    }
+    
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--secondary-color);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 5px;
+      transition: all 0.3s;
+    }
+    
+    .social-icon:hover {
+      background: var(--accent-color);
+      transform: translateY(-3px);
+    }
+    
+    .event-description {
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+    
+    .event-highlights {
+      background: var(--light-color);
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+    }
+    
+    .event-highlights h4 {
+      color: var(--primary-color);
+      margin-bottom: 15px;
+    }
+    
+    .highlight-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    
+    .highlight-item i {
+      color: var(--secondary-color);
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+    
+    .event-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      margin: 25px 0;
+    }
+    
+    .gallery-item {
+      border-radius: 8px;
+      overflow: hidden;
+      height: 150px;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    
+    .gallery-item:hover {
+      transform: scale(1.05);
+    }
+    
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--secondary-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1000;
+      transition: all 0.3s;
+    }
+    
+    .back-to-top:hover {
+      background: var(--primary-color);
+      transform: translateY(-5px);
+    }
+    
+    .event-navigation {
+      position: sticky;
+      top: 70px;
+      z-index: 100;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+    
+    .event-nav-item {
+      display: inline-block;
+      margin: 0 10px;
+    }
+    
+    .event-nav-link {
+      color: var(--primary-color);
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      transition: all 0.3s;
+    }
+    
+    .event-nav-link:hover, .event-nav-link.active {
+      background: var(--secondary-color);
+      color: white;
+    }
+
+    .flex-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10rem;
+    height:20vh;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="fas fa-arrow-left me-2"></i>Békéscsaba
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Főoldal</a>
+          </li>
+          <li style="color:rgba(169, 169, 169, 0.24);">|</li>
+          <li class="nav-item">
+            <a class="nav-link" href="szallasok.html">Szállások</a>
+          </li>
+          <li style="color:rgba(169, 169, 169, 0.24);">|</li>
+          <li class="nav-item">
+            <a class="nav-link" href="rendezvenyek.html">Rendezvények</a>
+          </li>
+          <li style="color:rgba(169, 169, 169, 0.24);">|</li>
+          <li class="nav-item">
+            <a class="nav-link" href="latnivalok.html">Látnivalók</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section"></section>
+
+  <!-- Event Navigation -->
+  <div class="container">
+    <div class="event-navigation">
+      <div class="text-center">
+        <a href="#kolbasz-fest" class="event-nav-link active">Kolbász fesztivál</a>
+        <a href="#garaboncias-napok" class="event-nav-link">Viharsarki rock fesztivál</a>
+        <a href="#viharsarki-rock-fest" class="event-nav-link">Garabonciás napok</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Event 1: Kolbász fesztivál -->
+  <section id="kolbasz-fest" class="py-5">
+    <div class="container">
+      <div class="event-container">
+        <div class="event-header">
+          <div class="event-date">2025. október 23-26.</div>
+          <h1 class="event-name">Kolbász fesztivál</h1>
+          <div class="event-location"><i class="fas fa-map-marker-alt me-2"></i>CsabaPark, Békéscsaba</div>
+        </div>
+        
+        <div class="event-content">
+          <div class="event-description">
+            <p>A Békéscsabai Kolbászfesztivál a város egyik legnagyobb és legismertebb gasztronómiai eseménye, amelyet minden év őszén rendeznek meg. Az esemény a hagyományos magyar kolbászkészítés mesterségét, a közösségi élményt és a vendégszeretet ünnepli.</p>
+            
+            <p>A fesztiválra évről évre érkeznek csapatok és látogatók határon innen és túlról, hogy részt vegyenek a kolbászkészítő versenyeken, bemutassák saját receptjeiket és megosszák egymással a tájegységekre jellemző ízeket, hagyományokat és technikákat.</p>
+            
+            <p>A rendezvény programjai között megtalálhatók élő koncertek, folklór- és táncbemutatók, kézműves vásár, családi programok, valamint különféle gasztronómiai standok, ahol a látogatók megkóstolhatják a frissen készült kolbászokat, helyi specialitásokat és kézműves finomságokat.</p>
+          </div>
+          
+          <div class="event-highlights">
+            <h4><i class="fas fa-star me-2"></i>Főbb Kiemelések</h4>
+            <div class="highlight-item">
+              <i class="fas fa-music"></i>
+              <span>Zenei koncertek és fellépések testvérvárosokból</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fas fa-utensils"></i>
+              <span>Helyi és testvérvárosi gasztronómiai standok</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fas fa-paint-brush"></i>
+              <span>Kézműves műhelyek és hagyományőrző programok</span>
+            </div>
+          </div>
+          
+          <h3><i class="fas fa-video me-2"></i>Hangolódj a 28. Csabai Kolbászfesztiválra!</h3>
+          <div class="video-container">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/t1yUMQz7HVE?si=ZcHccC2WlP5uhOx-" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          
+          <h3><i class="fas fa-images me-2"></i>Korábbi megrendezései:</h3>
+          <div class="event-gallery flex-container" style="background:linear-gradient(45deg, blue, red);border-radius: 10px;">
+            <a href="https://www.visitgyula.com/hu/gyulai-programok/27-csabai-kolbaszfesztival"><img src="https://placehold.co/300x200/333/ffffff?text=Kolbász+fesztivál+2024" class="gallery-item" alt="Kolbász Fesztivál 1"></a>
+            <a href="https://www.visitgyula.com/hu/gyulai-programok/26-csabai-kolbaszfesztival"><img src="https://placehold.co/300x200/333/ffffff?text=Kolbász+fesztivál+2023" class="gallery-item" alt="Kolbász Fesztivál 2"></a>
+            <a href="https://www.visitgyula.com/hu/gyulai-programok/25-jubileumi-csabai-kolbaszfesztival"><img src="https://placehold.co/300x200/333/ffffff?text=Kolbász+fesztivál+2022" class="gallery-item" alt="Kolbász Fesztivál 3"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Event 2: Garabonciás napok -->
+  <section id="garaboncias-napok" class="py-5">
+    <div class="container">
+      <div class="event-container">
+        <div class="event-header">
+          <div class="event-date">2025. szeptember 28. - október 3.</div>
+          <h1 class="event-name">Garabonciás napok</h1>
+          <div class="event-location"><i class="fas fa-map-marker-alt me-2"></i>Szent István tér, Csabagyöngye Kulturális Központ - Békéscsaba</div>
+        </div>
+        
+        <div class="event-content">
+          <div class="event-description">
+            <p>A Békéscsabai Garabonciás Napok a város egyik legkedveltebb és legismertebb kulturális ifjúsági eseménye, amelyet minden év őszén rendeznek meg. A rendezvény a diákélet sokszínűségét, a közösség erejét és a fiatalok kreativitását ünnepli.</p>
+            
+            <p>A Garabonciás Napokra évről évre különböző iskolai csapatok és látogatók érkeznek Békéscsabáról és a környező településekről, hogy részt vegyenek a változatos versenyeken, bemutassák saját produkcióikat és megosszák egymással egyedi ötleteiket, hagyományaikat és csapatszellemüket.</p>
+            
+            <p>A rendezvény programjai között megtalálhatók zenés és táncos fellépések, színdarabok, jelmezes felvonulások, ügyességi játékok, vásárok, közösségi programok és esti bulik, ahol a résztvevők együtt szórakozhatnak és ünnepelhetik a diákélet összetartó erejét.</p>
+          </div>
+
+          <div class="event-highlights">
+            <h4><i class="fas fa-star me-2"></i>Főbb Kiemelések</h4>
+            <div class="highlight-item">
+              <i class="fas fa-music"></i>
+              <span>Diák- és meghívott fellépők zenés és táncos műsorai</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fas fa-users"></i>
+              <span>Iskolai csapatok kreatív produkciói és bemutatói</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fas fa-paint-brush"></i>
+              <span>Kreatív műhelyek és közösségi programok</span>
+            </div>
+          </div>
+          
+          <h3><i class="fas fa-check"></i>Checkold le!</h3>
+          <div class="video-container">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/9lmvTHt5gPA?si=_irdCBXzweUcuSxF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          
+          <h3><i class="fas fa-images me-2"></i>Korábbi megrendezései:</h3>
+          <div class="event-gallery flex-container" style="background:linear-gradient(45deg, blue, red);border-radius: 10px;">
+            <a href="https://www.youtube.com/watch?si=4XxGRGrsn8W-Vxke&v=yEuGq7z0Gxg&feature=youtu.be"><img src="https://placehold.co/300x200/333/ffffff?text=Garabonciás+napok+2023" class="gallery-item" alt="Garabonciás napok 1"></a>
+            <a href="https://youtu.be/sRP0FNeH7tQ?si=ymFJ5SBD67F-ypNB"><img src="https://placehold.co/300x200/333/ffffff?text=Garabonciás+napok+2022" class="gallery-item" alt="Garabonciás napok 2"></a>
+            <a href="https://youtu.be/WukLgnYPiuM?si=01HUPnEfrKBMfrMx"><img src="https://placehold.co/300x200/333/ffffff?text=Garabonciás+napok+2021" class="gallery-item" alt="Garabonciás napok 3"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Event 3: Viharsarki rock fesztivál -->
+  <section id="baratsag-fesztival" class="py-5">
+    <div class="container">
+      <div class="event-container">
+        <div class="event-header">
+          <div class="event-date">2025. augusztus 7. - 9.</div>
+          <h1 class="event-name">Viharsarki rock fesztivál</h1>
+          <div class="event-location"><i class="fas fa-map-marker-alt me-2"></i>Póstelek - Békéscsaba</div>
+        </div>
+        
+        <div class="event-content">
+          <div class="event-description">
+            <p>A Póstelki Viharsarki Rock Fesztivál a térség egyik legütősebb és legvártabb zenei eseménye, amelyet minden év nyarán rendeznek meg a póstelki erdő árnyékában. A fesztivál a rockzene erejét, a közösségi összetartást és a szabadság életérzését ünnepli.</p>
+            
+            <p>A Viharsarki Rock Fesztiválra évről évre egyre több zenekar és látogató érkezik Békéscsabáról, a környező településekről, sőt az ország távolabbi részeiről is, hogy együtt tomboljanak a koncerteken, megmutassák saját zenei stílusukat, és megosszák egymással a rock iránti szenvedélyüket.</p>
+            
+            <p>A fesztivál programjai között helyet kapnak élő nagyszínpados koncertek, motoros felvonulások és természetesen hajnalig tartó bulik, ahol mindenki szabadon kiengedheti a gőzt, és átélheti a viharsarki rockélet vad hangulatát.</p>
+          </div>
+
+          <div class="event-highlights">
+            <h4><i class="fas fa-star me-2"></i>Főbb Kiemelések</h4>
+            <div class="highlight-item">
+              <i class="fas fa-users"></i>
+              <span>Helyi és meghívott rockzenekarok élő koncertjei</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fas fa-award"></i>
+              <span>Feltörekvő bandák saját dalos és feldolgozásos fellépései</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fas fa-music"></i>
+              <span>Kétszínpados előadások</span>
+            </div>
+          </div>
+          
+          <h3><i class="fas fa-cloud"></i>A vihar elmúlt, de az emlékek maradtak!</h3>
+          <div class="video-container">
+            <img src="viharsarki/IV.png" style="object-fit: cover;" alt="">
+          </div>
+          
+          <h3><i class="fas fa-images me-2"></i>Korábbi megrendezései:</h3>
+          <div class="event-gallery flex-container" style="background:linear-gradient(45deg, blue, red);border-radius: 10px;">
+            <img src="viharsarki/IV.png" class="gallery-item" alt="Viharsarki rock fesztivál 1">
+            <img src="viharsarki/III.jpg" class="gallery-item" alt="Viharsarki rock fesztivál 2">
+            <img src="viharsarki/II.jpg" class="gallery-item" alt="Viharsarki rock fesztivál 3">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Additional Info Section -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title text-center">Eseményekről További Információk</h2>
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h4><i class="fas fa-calendar-check me-2"></i>Időpontok és Részvétel</h4>
+              <p>a nyilvános programokon való részvétel karszalaggal ingyenes egyes kísérőprogramokhoz viszont előzetes regisztráció kell a részvételről az esemény napján a helyszínen lehet érdeklődni</p>
+              <p>a programok pontos időpontjai a hivatalos békéscsabai rendezvény naptárban találhatók, amit folyamatosan frissítenek</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h4><i class="fas fa-map-marked-alt me-2"></i>Helyszínek és Elérhetőség</h4>
+              <p>az események többsége békéscsaba belvárosában, a városháza téren vagy a körös folyó partján zajlik a helyszínek könnyen megközelíthetők tömegközlekedéssel vagy saját autóval.</p>
+              <p>parkolásra több lehetőség van a város különböző pontjain a részletekről a helyszínen lehet tájékozódni.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <h5><i class="fas fa-calendar-alt me-2"></i>Békéscsaba Rendezvények</h5>
+          <p>A város legjelentősebb eseményeinek részletes bemutatása.</p>
+          <p><h5><i class="fas fa-award me-2"></i>Készítették:</h5>
+            Avramucz István<br/>Borsos Kristóf
+          </p>
+        </div>
+        <div class="col-lg-4 mb-4">
+          <h5>Hasznos Linkek</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white text-decoration-none">Főoldal</a></li>
+            <li><a href="https://visitbekescsaba.com/" class="text-white text-decoration-none">Visit Bekescsaba</a></li>
+            <li><a href="https://hu.wikipedia.org/wiki/B%C3%A9k%C3%A9scsaba" class="text-white text-decoration-none">Wikipedia</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 mb-4">
+          <h5>Kövess Minket</h5>
+          <div class="d-flex justify-content-start">
+            <a href="https://www.facebook.com/bekescsa.varos/?locale=hu_HU" class="social-icon me-2"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/bekescsaba_varos/?hl=hu" class="social-icon me-2"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@bekescsabavaros5172/videos" class="social-icon"><i class="fab fa-youtube"></i></a>
+          </div>
+          <p class="mt-3">© 2025 Békéscsaba Események. Minden jog fenntartva.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Update active navigation link based on scroll position
+    window.addEventListener('scroll', function() {
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.event-nav-link');
+      
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 200) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').substring(1) === current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Back to top functionality
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    // Show/hide back to top button
+    window.onscroll = function() {
+      const backToTopButton = document.querySelector('.back-to-top');
+      if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+        backToTopButton.style.display = 'flex';
+      } else {
+        backToTopButton.style.display = 'none';
+      }
+    };
+  </script>
+</body>
+</html>

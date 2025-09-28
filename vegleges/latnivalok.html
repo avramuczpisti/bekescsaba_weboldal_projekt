@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Látnivalók</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/x-icon" href="uj_kepek/favicon_csaba.png">
+  <style>
+    :root {
+      --primary-color: rgb(33, 33, 33);
+      --secondary-color: #e74c3c;
+      --accent-color: #f39c12;
+      --light-color: #ecf0f1;
+      --dark-color: rgb(33, 33, 33);
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(45deg, blue, red);
+      color: white;
+      text-align: justify;
+    }
+    
+    .hero-section {
+      background: url('csabagyongye2.png');
+      background-size: cover;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      color: white;
+      text-align: center;
+      border-bottom:50px;
+    }
+    
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .navbar {
+      background-color: var(--primary-color) !important;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .nav-link {
+      color: white !important;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+    
+    .nav-link:hover {
+      color: var(--accent-color) !important;
+    }
+    
+    .section-title {
+      position: relative;
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+      color: var(--primary-color);
+    }
+    
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: var(--secondary-color);
+    }
+    
+    .card {
+      border: none;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin-bottom: 25px;
+      height: 100%;
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    .card-img-top {
+      height: 200px;
+      object-fit: cover;
+    }
+    
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: white;
+      font-size: 30px;
+    }
+    
+    .gallery-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      transition: transform 0.3s;
+    }
+    
+    .gallery-img:hover {
+      transform: scale(1.05);
+    }
+    
+    .footer {
+      background-color: var(--dark-color);
+      color: white;
+      padding: 40px 0;
+      margin-top: 50px;
+    }
+    
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--secondary-color);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 5px;
+      transition: all 0.3s;
+    }
+    
+    .social-icon:hover {
+      background: var(--accent-color);
+      transform: translateY(-3px);
+    }
+    
+    .subsite-link {
+      display: block;
+      padding: 15px;
+      background: white;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--primary-color);
+      transition: all 0.3s;
+      margin-bottom: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    
+    .subsite-link:hover {
+      background: var(--light-color);
+      transform: translateY(-3px);
+      color: var(--primary-color);
+    }
+    
+    .subsite-link i {
+      margin-right: 10px;
+      color: var(--secondary-color);
+    }
+    
+    .stats-box {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .stats-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--secondary-color);
+      display: block;
+    }
+    
+    .stats-label {
+      color: var(--dark-color);
+      font-weight: 500;
+    }
+    
+    .timeline-item {
+      padding: 20px;
+      border-left: 3px solid var(--secondary-color);
+      margin-left: 15px;
+      position: relative;
+    }
+    
+    .timeline-item:before {
+      content: '';
+      position: absolute;
+      left: -22px;
+      top: 25px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--secondary-color);
+    }
+    
+    .btn-primary {
+      background-color: var(--secondary-color);
+      border-color: var(--secondary-color);
+    }
+    
+    .btn-primary:hover {
+      background-color: #c0392b;
+      border-color: #c0392b;
+    }
+    
+    .bg-primary-custom {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .bg-secondary-custom {
+      background-color: var(--secondary-color);
+      color: white;
+    }
+
+
+a{
+    text-decoration: none; 
+    color: rgb(254, 255, 255);
+}
+
+p{
+    font-size: 15px;
+}
+
+nav{
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.leiras{
+    font-size: 20px;
+}
+
+h1, h2{
+    text-align: center;
+}
+hr{
+  width: 80%;
+  border: 3px solid black; 
+  margin-top: 20px;
+  margin-right: auto;
+  margin-left: auto;
+}
+iframe{
+  border-radius: 10px;
+}
+  </style>
+</head>
+<body>
+  
+
+
+<!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="fas fa-arrow-left me-2"></i>Békéscsaba
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Főoldal</a>
+          </li>
+          <li style="color:rgba(169, 169, 169, 0.24);">|</li>
+          <li class="nav-item">
+            <a class="nav-link" href="szallasok.html">Szállások</a>
+          </li>
+          <li style="color:rgba(169, 169, 169, 0.24);">|</li>
+          <li class="nav-item">
+            <a class="nav-link" href="rendezvenyek.html">Rendezvények</a>
+          </li>
+          <li style="color:rgba(169, 169, 169, 0.24);">|</li>
+          <li class="nav-item">
+            <a class="nav-link" href="latnivalok.html">Látnivalók</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <img src="headerbg.png" style="width: 100%;" alt="">
+  <div style="background-color: #333; height: 30px;  margin-bottom: 3rem"></div>
+
+<h1 style="text-align: center;">Látnivalók</h1>
+<!--egy látnivaló blokk eleje-->
+<hr>
+<h2 class="section-title text-center" style="color:white;">Jókai Színház</h2>
+<img style="width: 60%; margin: 0 auto 20px auto; display: block; border-radius: 10px;" src="jokai.png" alt="">
+<div style="background-color: var(--light-color);"><p class="leiras" style="padding: 1.5% 10% 1.5% 10%; color:#333;">A Békéscsabai Jókai Színház a helyi kulturális élet középpontja, mely napjainkban is dinamikus repertoárral várja a közönséget. A társulat felnőtteknek és gyermekeknek egyaránt kínál előadásokat, és a művészek különböző programokat szerveznek, például irodalmi esteket a Művész Kávéházban. Az 1879-ben megnyitott színház az Alföld első állandó kőszínháza, mely hosszú története során többször is megújult. Az épület eredetileg 600 férőhelyes volt, de a 1913-as átalakítás után már 630 néző befogadására volt alkalmas. A színház a második világháború után is megőrizte jelentőségét, és a 1994-es felújítás során visszanyerte eredeti pompáját. Jelenleg 420 főt tud fogadni. A színház mellett működő Színitanház érettségi utáni képzéseket kínál színészeknek, színpadi táncosoknak és színháztechnikusoknak. A színház különleges játszóhelyei között található a Nagyszínpad, a Sík Ferenc Kamaraszínház és az Intimtér is. Érdemes ellátogatni egy előadásra, hogy átéljük a Jókai Színház varázsát!</p></div>
+<iframe style="display: block; margin: 0 auto 0 auto;" width="60%" height="550px" src="https://www.youtube.com/embed/b0nIS6deFO4?si=_mYLV9rzPqhRHNca" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<!--egy látnivaló blokk vége-->
+
+<!--egy látnivaló blokk eleje-->
+<hr>
+<h2 class="section-title text-center" style="color:white;">A Csabai kolbász és a CsabaPark</h2>
+<img style="width: 60%; margin: 0 auto 20px auto; display: block; border-radius: 10px;" src="csabapark.png" alt="">
+<div style="background-color: var(--dark-color); color: var(--light-color);"><p class="leiras" style="padding: 1.5% 10% 1.5% 10%;">Békéscsaba nevének hallatán a legtöbbeknek a kolbász és a Csabai Kolbászfesztivál ugrik be elsőként. Aligha véletlenül, hiszen „Békéscsaba, a kolbász fővárosa”. A csabai kolbász világhírű hungarikum, a kolbászkészítési hagyományokat ápoló Kolbászfesztivál pedig a térség legnagyobb gasztronómiai rendezvénye. Méltán büszkék mindkettőre a csabaiak.
+Az eredeti, igazi Csabai kolbász hagyományos népi termék. A csabai élet sajátos tartozéka, amelyhez népi munkafolyamatok és szokások kapcsolódnak. Készítése ma is élő néphagyomány, mely több mint száz éve, generációkon keresztül szinte semmit sem változott.
+Ezekre alapozva jött létre a CsabaPark, mely a Csabai kolbász készítésének hagyományait őrző, ápoló és bemutató gasztroturisztikai rendezvényközpont, a Csabai Kolbászfesztivál helyszíne.
+</p></div>
+<iframe style="display: block; margin: 0 auto 0 auto;" width="60%" height="550px" src="https://www.youtube.com/embed/8cTfYc-yhJs?si=RMFJnqK2LVyJbK55" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<!--egy látnivaló blokk vége-->
+
+<!--egy látnivaló blokk eleje-->
+<hr>
+<h2 class="section-title text-center" style="color:white;">Munkácsy múzeum</h2>
+<img style="width: 60%; margin: 0 auto 20px auto; display: block; border-radius: 10px;" src="munkacsymuzeum.png" alt="">
+<div style="background-color: var(--light-color);"><p class="leiras" style="padding: 1.5% 10% 1.5% 10%; color:#333">A mai Munkácsy Mihály Múzeumot a festőfejedelem életének 55. évében, 1899-ben alapította a Békéscsabai Múzeumi Egyesület. A hivatalos megnyitásra közel másfél évtizedet kellett várni: a mai is álló, Wágner Lajos, helyi építész által tervezett épület 1913-ra készült el, és az első világháború kitörésének évében, 1914-ben nyitotta meg hivatalosan is a kapuit. Azonban ekkor még nem viselte a festőművész nevét, arra 1951-ig várni kellett. A hivatalos névadást követően, 1959-ben helyezték el a múzeum előtt Borsos Miklós, erdélyi szobrászművész Munkácsy Mihályról készített szobrát.
+Az elmúlt fél évszázadban több fejlesztésen is keresztült ment a Munkácsy Mihály Múzeum. Először 1978-ban újabb épületrésszel bővítették, majd az ezredforduló után jelentős modernizáláson esett át. A látogatói élmény fokozásának érdekében 2008-ra megnagyobbították a kiállító tereket, óriási akváriumot helyeztek el, háromdimenziós vetítőtermet építettek ki, érintőképernyőket helyeztek el, valamint külföldi turisták számára is élvezhetőbbé tették a látogatást, ugyanis többnyelvű tárlatvezetést alakítottak ki. A fejlesztések eredményéről rengeteget elárul, hogy 2008-ban a múzeum elnyerte a „Látogatóbarát-Múzeum” díjat.</p></div>
+<iframe style="display: block; margin: 0 auto 0 auto;" width="60%" height="550px" src="https://www.youtube.com/embed/Fe5REG83tws?si=EC2SPkuF-JDD5-Wg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<!--egy látnivaló blokk vége-->
+
+<!--egy látnivaló blokk eleje-->
+<hr>
+<h2 class="section-title text-center" style="color:white;">Csabagyöngye</h2>
+<img style="width: 60%; margin: 0 auto 20px auto; display: block; border-radius: 10px;" src="csabagyongye.png" alt="">
+<div style="background-color: var(--dark-color);"><p class="leiras" style="padding: 1.5% 10% 1.5% 10%; color: var(--light-color);">A Csabagyöngye Kulturális Központ a megyeszékhely és a dél-alföldi régió egyik legmeghatározóbb komplex közművelődési és kulturális feladatokat ellátó intézménye. Teljes egészében akadálymentesített, termei korszerű technikával felszereltek, az épületben számos közösségi helyiség, többfunkciós terem és kiállítótér, valamint kávézó és étterem is található. Az Élővíz-csatorna menti stég és a zöldterasz a városban egyedülálló környezetet biztosít a szabadtéri rendezvényekhez.
+A kultúra rajongói számára kellemes kikapcsolódási lehetőséget biztosítanak az itt rendezett változatos programok és koncertek.
+A négy kiállítóteremben folyamatosan láthatóak időszaki kortárs tárlatok, melyek ingyenesen megtekinthetőek.</p></div>
+<iframe style="display: block; margin: 0 auto 0 auto;" width="60%" height="550px" src="https://www.youtube.com/embed/f8Lt7NYhy1w?si=ctGB9fHorh435-YO" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<!--egy látnivaló blokk vége-->
+
+<!--egy látnivaló blokk eleje-->
+<hr>
+<h2 class="section-title text-center" style="color:white;">Árpád fürdő</h2>
+<img style="width: 60%; margin: 0 auto 20px auto; display: block; border-radius: 10px;" src="arpad.png" alt="">
+<div style="background-color: var(--light-color);"><p class="leiras" style="padding: 1.5% 10% 1.5% 10%; color:#333">Az Árpád Fürdőt Békéscsaba belvárosának közvetlen közelében találjuk az Élővíz-csatorna partján. Mindösszesen 11 medence várja a gyógyulni és felfrissülni vágyó vendégeket. Az élmény- és tanmedencében a pezsgőpadokon, napozó szigeten, pezsgőfürdőben, és örvényben, valamint a két a csúszdán a gyermekeknek és felnőtteknek garantált a jó kedv. A fürdőben a medencék és a sportpályák között a ligetes területen kellemes a pihenés.
+A fürdőben 4 darab 76 oC és 40 oC fokos gyógyvízes medence található. A “Jázmin Egészségcenterben” balneológiai kezeléseket, orvosi gyógymasszázst, iszappakolást, víz alatti vízsugármasszázst, víz alatti csoportos gyógytornát kínálnak a gyógyulni vágyóknak. Gyógytornász vezetésével 18 éves kor alatti fiatalok számára csoportos gyógyúszásra is van lehetőség. Gyógyászati szolgáltatások: reumatológia, orvosi ellátás részleges időben, rehabilitáció. Vízösszetétel: alkálihidrogén-karbonátos, 40 C-os lágy termálvíz</p></div>
+<iframe style="display: block; margin: 0 auto 0 auto;" width="60%" height="550px" src="https://www.youtube.com/embed/OLdyd3qbekw?si=71jNYdyS29LkHU1g" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<!--egy látnivaló blokk vége-->
+
+<!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <h5><i class="fas fa-calendar-alt me-2"></i>Békéscsaba látnivalók</h5>
+          <p>A város legjelentősebb látnivalóinak részletes bemutatása.</p>
+          <p><h5><i class="fas fa-award me-2"></i>Készítették:</h5>
+            Avramucz István<br/>Borsos Kristóf
+          </p>
+        </div>
+        <div class="col-lg-4 mb-4">
+          <h5>Hasznos Linkek</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white text-decoration-none">Főoldal</a></li>
+            <li><a href="https://visitbekescsaba.com/" class="text-white text-decoration-none">Visit Bekescsaba</a></li>
+            <li><a href="https://hu.wikipedia.org/wiki/B%C3%A9k%C3%A9scsaba" class="text-white text-decoration-none">Wikipedia</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 mb-4">
+          <h5>Kövess Minket</h5>
+          <div class="d-flex justify-content-start">
+            <a href="https://www.facebook.com/bekescsa.varos/?locale=hu_HU" class="social-icon me-2"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/bekescsaba_varos/?hl=hu" class="social-icon me-2"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@bekescsabavaros5172/videos" class="social-icon"><i class="fab fa-youtube"></i></a>
+          </div>
+          <p class="mt-3">© 2025 Békéscsaba Események. Minden jog fenntartva.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
